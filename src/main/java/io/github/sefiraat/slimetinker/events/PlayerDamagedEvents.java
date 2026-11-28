@@ -700,9 +700,8 @@ public final class PlayerDamagedEvents {
     public static void linksScrap(EventFriend friend) {
         Player p = friend.getPlayer();
         if (GeneralUtils.testChance(1, 10)) {
-            ItemStack i = friend.getActiveStack();
-            ItemStack drop = i.clone();
-            i.setAmount(0);
+            ItemStack drop = friend.getActiveStack().clone();
+            friend.removeActiveStack();
             WorldUtils.dropItem(drop, p);
         } else {
             friend.incrementItemExpMod(2);

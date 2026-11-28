@@ -113,8 +113,7 @@ public class ModificationStation extends MenuBlock {
 
         ItemUtils.rebuildTinkerLore(newTool);
         blockMenu.pushItem(newTool, OUTPUT_SLOT);
-        item.setAmount(0);
-        modItem.setAmount(leftoverAmount);
+        consumeInputs(blockMenu, modItem.getAmount() - leftoverAmount);
     }
 
     private void modArmour(BlockMenu blockMenu, Player player, ItemStack item, ItemStack modItem) {
@@ -171,8 +170,17 @@ public class ModificationStation extends MenuBlock {
 
         ItemUtils.rebuildTinkerLore(newArmour);
         blockMenu.pushItem(newArmour, OUTPUT_SLOT);
-        item.setAmount(0);
-        modItem.setAmount(leftoverAmount);
+        consumeInputs(blockMenu, modItem.getAmount() - leftoverAmount);
+    }
+
+    /**
+     * @implNote Writes both input slots rather than the stacks: on 1.8 to 1.10 a live menu stack set to amount 0
+     *           stays in the slot, so the modified item and its modifiers were kept as well (see core's
+     *           {@code InventoryCompat#consumeSlot}).
+     */
+    private static void consumeInputs(BlockMenu blockMenu, int modifiersUsed) {
+        blockMenu.replaceExistingItem(INPUT_TOOL, null, false);
+        blockMenu.consumeItem(INPUT_MOD, modifiersUsed);
     }
 
     @Override
