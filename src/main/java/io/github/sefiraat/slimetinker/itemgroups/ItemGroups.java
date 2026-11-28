@@ -1,5 +1,8 @@
 package io.github.sefiraat.slimetinker.itemgroups;
 
+import java.util.Arrays;
+import java.util.List;
+import io.github.sefiraat.slimetinker.items.Guide;
 import io.github.sefiraat.slimetinker.SlimeTinker;
 import io.github.sefiraat.slimetinker.utils.Keys;
 import io.github.sefiraat.slimetinker.utils.SkullTextures;
@@ -72,10 +75,18 @@ public final class ItemGroups {
         setGuideType(TRAITS, "magic");
         setGuideType(MODIFICATIONS, "magic");
         setGuideType(PART_DICT, "resources");
+        setGuideType(Arrays.asList(Guide.SHOVEL, Guide.PICKAXE, Guide.AXE, Guide.HOE, Guide.SWORD,
+            Guide.EXP_SHOVEL, Guide.EXP_PICKAXE, Guide.EXP_AXE, Guide.EXP_HOE, Guide.EXP_SWORD), "tools");
+        setGuideType(Arrays.asList(Guide.HELM, Guide.CHEST, Guide.LEG, Guide.BOOT), "armor");
     }
 
     private static void setGuideType(ItemGroup group, String categoryId) {
-        for (SlimefunItem item : group.getItems()) {
+        setGuideType(group.getItems(), categoryId);
+    }
+
+    /** The templates every built tool and armour piece carries sit in the hidden dummy group, which has no category. */
+    private static void setGuideType(List<? extends SlimefunItem> items, String categoryId) {
+        for (SlimefunItem item : items) {
             item.setGuideType(categoryId);
         }
     }
