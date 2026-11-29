@@ -70,11 +70,11 @@ public final class TinkersSmelteryCache extends AbstractCache {
 
         if (input.getType() == MaterialCompat.safe(XMaterial.LAVA_BUCKET)) {
             if (levelLava <= (LAVA_MAX - LAVA_PER_BUCKET) && blockMenu.fits(new ItemStack(MaterialCompat.safe(XMaterial.BUCKET)), TinkersSmeltery.OUTPUT_SLOT)) {
-                input.setAmount(input.getAmount() - 1);
+                blockMenu.consumeItem(TinkersSmeltery.INPUT_SLOT);
                 blockMenu.pushItem(new ItemStack(MaterialCompat.safe(XMaterial.BUCKET)), TinkersSmeltery.OUTPUT_SLOT);
                 levelLava += LAVA_PER_BUCKET;
             } else if (blockMenu.fits(new ItemStack(MaterialCompat.safe(XMaterial.LAVA_BUCKET)), TinkersSmeltery.OUTPUT_SLOT)) {
-                input.setAmount(input.getAmount() - 1);
+                blockMenu.consumeItem(TinkersSmeltery.INPUT_SLOT);
                 blockMenu.pushItem(new ItemStack(MaterialCompat.safe(XMaterial.LAVA_BUCKET)), TinkersSmeltery.OUTPUT_SLOT);
             }
             return;
@@ -89,7 +89,7 @@ public final class TinkersSmelteryCache extends AbstractCache {
 
         if (canFit(result.getAmount())) {
             addMetal(result);
-            input.setAmount(input.getAmount() - 1);
+            blockMenu.consumeItem(TinkersSmeltery.INPUT_SLOT);
             levelLava -= result.getAmount();
         }
     }
@@ -272,7 +272,7 @@ public final class TinkersSmelteryCache extends AbstractCache {
         removeMetal(metalID, result.getAmount());
         blockMenu.pushItem(outputItem, TinkersSmeltery.OUTPUT_SLOT);
         if (result.isInputBurns()) {
-            inputItem.setAmount(inputItem.getAmount() - 1);
+            blockMenu.consumeItem(TinkersSmeltery.CAST_SLOT);
         }
     }
 
