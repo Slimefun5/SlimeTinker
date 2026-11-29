@@ -65,12 +65,12 @@ public class RepairBench extends MenuBlock {
 
             repairItemStack(newItem, fixAll);
             blockMenu.pushItem(newItem, OUTPUT_SLOT);
-            blockMenu.getItemInSlot(INPUT_TOOL).setAmount(blockMenu.getItemInSlot(INPUT_TOOL).getAmount() - 1);
+            blockMenu.consumeItem(INPUT_TOOL);
 
             boolean freeFix = ItemUtils.repairBenchCraftsman(newItem) && ThreadLocalRandom.current().nextInt(1, 5) == 1;
 
             if (!freeFix) {
-                blockMenu.getItemInSlot(INPUT_KIT).setAmount(blockMenu.getItemInSlot(INPUT_KIT).getAmount() -1);
+                blockMenu.consumeItem(INPUT_KIT);
             } else {
                 Messages.send(player, ThemeUtils.SUCCESS, "repair.free-repair", "Free repair!");
             }

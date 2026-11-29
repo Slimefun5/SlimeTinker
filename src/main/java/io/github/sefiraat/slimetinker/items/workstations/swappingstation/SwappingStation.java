@@ -116,8 +116,8 @@ public class SwappingStation extends MenuBlock {
         ItemUtils.rebuildTinkerName(newTool);
 
         blockMenu.pushItem(newTool, OUTPUT_SLOT);
-        blockMenu.getItemInSlot(INPUT_ITEM).setAmount(blockMenu.getItemInSlot(INPUT_ITEM).getAmount() - 1);
-        blockMenu.getItemInSlot(INPUT_PART).setAmount(blockMenu.getItemInSlot(INPUT_PART).getAmount() - 1);
+        blockMenu.consumeItem(INPUT_ITEM);
+        blockMenu.consumeItem(INPUT_PART);
     }
 
     private void swapArmour(BlockMenu blockMenu,
@@ -156,8 +156,8 @@ public class SwappingStation extends MenuBlock {
         ItemUtils.rebuildTinkerName(newArmour);
 
         blockMenu.pushItem(newArmour, OUTPUT_SLOT);
-        blockMenu.getItemInSlot(INPUT_ITEM).setAmount(blockMenu.getItemInSlot(INPUT_ITEM).getAmount() - 1);
-        blockMenu.getItemInSlot(INPUT_PART).setAmount(blockMenu.getItemInSlot(INPUT_PART).getAmount() - 1);
+        blockMenu.consumeItem(INPUT_ITEM);
+        blockMenu.consumeItem(INPUT_PART);
     }
 
     private void checkAndChangeExplosiveness(ItemStack newTool, ItemMeta im, String partMaterial, String partClass) {

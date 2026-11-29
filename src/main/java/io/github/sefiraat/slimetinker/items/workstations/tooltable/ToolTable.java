@@ -178,9 +178,9 @@ public class ToolTable extends TickingMenuBlock {
         }
 
         blockMenu.pushItem(getTool(head, binding, rod).clone(), OUTPUT_SLOT);
-        blockMenu.getItemInSlot(INPUT_HEAD).setAmount(blockMenu.getItemInSlot(INPUT_HEAD).getAmount() - 1);
-        blockMenu.getItemInSlot(INPUT_BINDING).setAmount(blockMenu.getItemInSlot(INPUT_BINDING).getAmount() - 1);
-        blockMenu.getItemInSlot(INPUT_ROD).setAmount(blockMenu.getItemInSlot(INPUT_ROD).getAmount() - 1);
+        blockMenu.consumeItem(INPUT_HEAD);
+        blockMenu.consumeItem(INPUT_BINDING);
+        blockMenu.consumeItem(INPUT_ROD);
     }
 
     @Override
