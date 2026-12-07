@@ -11,7 +11,7 @@ import io.github.thebusybiscuit.slimefun5.libraries.xseries.XMaterial;
 public final class DummyToolTable {
 
     public static final SlimefunItemStack STACK = new BaseItem("DUMMY_TINKERS_TABLE", MaterialCompat.safe(XMaterial.SMITHING_TABLE));
-    public static final RecipeType TYPE = new RecipeType(Keys.sfKey(Keys.WS_DUMMY_TOOL_TABLE), STACK);
+    public static final RecipeType TYPE = new RecipeType(Keys.sfKey(Keys.WS_DUMMY_TOOL_TABLE), STACK).markObtainedInWorld();
 
     private DummyToolTable() {
         throw new IllegalStateException("Utility class");
