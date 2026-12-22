@@ -70,6 +70,11 @@ public class SlimeTinker extends JavaPlugin implements SlimefunAddon {
 
     @Override
     public void onEnable() {
+        if (!RequiredSlimefun.isPresent()) {
+            RequiredSlimefun.disable(this);
+            return;
+        }
+
         MetricsModule.setup(this, 31392);
 
 
