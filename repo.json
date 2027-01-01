@@ -1,0 +1,6 @@
+{
+  "format": 4,
+  "name": "SlimeTinker",
+  "importName": "slime-tinker",
+  "description": "An addon that is trying to recreate Tinker's Construct within Slimefun. Adds new customisable tools with leveling and modifiers."
+}
